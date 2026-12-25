@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
+    <nav className="sticky top-0 z-50 border-b bg-white">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         <Link

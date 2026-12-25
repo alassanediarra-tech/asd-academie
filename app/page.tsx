@@ -12,7 +12,7 @@ import Link from "next/link";
               Académie des Compétences Numériques et de l'IA
             </span>
 
-            <h1 className="text-5xl lg:text-6xl font-bold mt-6 leading-tight text-slate-900">
+            <h1 className="text-4xl lg:text-5xl font-bold mt-6 leading-tight text-slate-900">
               Développez vos compétences numériques et maîtrisez l'Intelligence Artificielle.
             </h1>
 
