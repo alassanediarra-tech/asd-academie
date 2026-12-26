@@ -4,8 +4,9 @@ import { supabase } from "@/lib/supabase";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
+import { lienWhatsApp, messageEcole, modules } from "@/lib/site";
 
 const inscriptionSchema = z.object({
   nom: z
@@ -27,15 +28,9 @@ const inscriptionSchema = z.object({
     (value) => (value.match(/[0-9]/g) || []).length >= 9,
     "Le numéro doit contenir au moins 9 chiffres"
   ),
-  formation: z.string().min(1, "Veuillez choisir une formation"),
+  formation: z.string().min(1, "Veuillez choisir un module"),
   message: z.string().optional(),
 });
-
-type Formation = {
-  id: number;
-  nom: string;
-  slug: string;
-};
 
 type InscriptionData = z.infer<typeof inscriptionSchema>;
 
@@ -84,7 +79,6 @@ function normalizeTelephone(value: string) {
 }
 
 export default function InscriptionPage() {
-  const [formations, setFormations] = useState<Formation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const {
@@ -97,25 +91,6 @@ export default function InscriptionPage() {
 });
 
 const telephoneRegister = register("telephone");
-
-useEffect(() => {
-  async function getFormations() {
-    const { data, error } = await supabase
-      .from("formations")
-      .select("id, nom, slug")
-      .eq("is_active", true)
-      .order("ordre", { ascending: true });
-
-    if (error) {
-      console.error("Erreur chargement formations :", error);
-      return;
-    }
-
-    setFormations(data ?? []);
-  }
-
-  getFormations();
-}, []);
 
 const onSubmit = async (data: InscriptionData) => {
   try {
@@ -154,18 +129,19 @@ const { error } = await supabase
 };
 
   return (
-    <section className="max-w-3xl mx-auto px-6 py-20">
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-14 bg-white rounded-3xl shadow-lg border p-8 space-y-6"
+        className="bg-white rounded-3xl shadow-lg border p-6 md:p-8 space-y-6"
       >
       <div className="text-center">
-        <h1 className="text-5xl font-bold text-slate-900">
+        <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
           Inscription
         </h1>
 
         <p className="mt-4 text-slate-600">
-          Rejoignez l'Académie des Compétences Numériques et de l'IA.
+          Choisissez votre module : nous vous recontactons pour préciser
+          votre besoin et vos disponibilités. Sans engagement.
         </p>
       </div>
 
@@ -232,18 +208,18 @@ const { error } = await supabase
 
         <div>
           <label className="block font-medium mb-2">
-            Formation choisie
+            Module choisi
           </label>
 
           <select
             {...register("formation")}
             className="w-full border rounded-lg p-3"
           >
-            <option value="">-- Choisir une formation --</option>
+            <option value="">-- Choisir un module --</option>
 
-            {formations.map((formation) => (
-              <option key={formation.id} value={formation.nom}>
-                {formation.nom}
+            {modules.map((module) => (
+              <option key={module.nom} value={module.nom}>
+                {module.nom}
               </option>
             ))}
           </select>
@@ -279,6 +255,19 @@ const { error } = await supabase
         </button>
 
       </form>
+
+      <p className="mt-8 text-center text-slate-600">
+        Vous représentez une école ?{" "}
+        <a
+          href={lienWhatsApp(messageEcole)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 underline"
+        >
+          Écrivez-nous sur WhatsApp
+        </a>
+        .
+      </p>
     </section>
   );
-}
+}
