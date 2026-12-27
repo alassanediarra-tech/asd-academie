@@ -1,6 +1,8 @@
 // Informations partagées par toutes les pages du site.
 // Pour changer un contact, un module ou un parcours : modifier uniquement ce fichier.
 
+import type { NomIcone } from "@/components/IconeModule";
+
 export const contact = {
   email: "contact@asdlaslitech.com",
   telephone: "+221 77 031 65 06",
@@ -26,10 +28,22 @@ export const liensMenu = [
   { href: "/contact", label: "Contact" },
 ];
 
-export const modules = [
+type Module = {
+  nom: string;
+  court: string;
+  slug: string;
+  icone: NomIcone;
+  resume: string;
+  points: string[];
+  prerequis?: string;
+};
+
+export const modules: Module[] = [
   {
     nom: "Bureautique professionnelle",
-    icone: "🖥️",
+    court: "Bureautique",
+    slug: "bureautique",
+    icone: "bureautique",
     resume:
       "Travailler efficacement avec Word, Excel, PowerPoint et Internet, à l’école comme au bureau.",
     points: [
@@ -40,7 +54,9 @@ export const modules = [
   },
   {
     nom: "Initiation à l’IA",
-    icone: "🤖",
+    court: "IA",
+    slug: "initiation-ia",
+    icone: "ia",
     resume:
       "Comprendre les outils d’IA comme ChatGPT et Claude, et bien s’en servir au quotidien.",
     points: [
@@ -51,7 +67,9 @@ export const modules = [
   },
   {
     nom: "Création de site web",
-    icone: "🌐",
+    court: "Site web",
+    slug: "creation-site-web",
+    icone: "site",
     resume:
       "Créer un premier site simple, de l’idée à la mise en ligne.",
     points: [
@@ -62,7 +80,9 @@ export const modules = [
   },
   {
     nom: "Initiation au réseau informatique",
-    icone: "📡",
+    court: "Réseau",
+    slug: "reseau-informatique",
+    icone: "reseau",
     resume:
       "Découvrir comment les appareils communiquent et installer un petit réseau.",
     points: [

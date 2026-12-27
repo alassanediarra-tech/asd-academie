@@ -1,27 +1,37 @@
 import { Toaster } from "sonner";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
+import ContactFlottant from "@/components/ContactFlottant";
 
-const geistSans = Geist({
+// Polices hébergées avec le site : aucune requête vers Google.
+const geist = localFont({
+  src: "./fonts/Geist.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const titres = localFont({
+  src: "./fonts/BricolageGrotesque.woff2",
+  variable: "--font-titres",
+  weight: "200 800",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://academie.asdlaslitech.com"),
   title: {
     default: "ASD Académie – Compétences numériques et IA à Dakar",
     template: "%s | ASD Académie",
   },
   description:
     "Formations en bureautique, intelligence artificielle, création de site web et réseau informatique, à Dakar et en ligne.",
+  openGraph: {
+    siteName: "ASD Académie",
+    locale: "fr_SN",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -32,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${titres.variable} h-full antialiased`}
     >
 <body className="min-h-full flex flex-col">
   <Navbar />
@@ -42,6 +52,7 @@ export default function RootLayout({
   </main>
 
   <Footer />
+  <ContactFlottant />
   <Toaster
     position="top-right"
     richColors

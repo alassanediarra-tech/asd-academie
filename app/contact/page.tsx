@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EnTetePage from "@/components/EnTetePage";
 import {
   contact,
   lienWhatsApp,
@@ -15,18 +16,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-12 md:py-16">
-      <h1 className="text-4xl lg:text-5xl font-bold text-slate-900">Contact</h1>
-      <p className="mt-6 text-lg text-slate-600">
-        Le plus simple est de nous écrire sur WhatsApp.
-      </p>
-
-      <div className="grid md:grid-cols-2 gap-6 mt-10">
-        <section className="bg-white border rounded-2xl p-6 md:p-8">
+    <>
+      <EnTetePage titre="Contact">Le plus simple est de nous écrire sur WhatsApp.</EnTetePage>
+    <div className="max-w-7xl mx-auto px-6 pb-16 pt-12 md:pb-24">
+      <div className="grid md:grid-cols-2 gap-6">
+        <section className="rounded-2xl bg-brume p-6 md:p-8">
           <h2 className="text-2xl font-semibold">Vous êtes un particulier</h2>
           <p className="mt-3 text-slate-600">
             Posez votre question ou remplissez directement le{" "}
-            <Link href="/inscription" className="text-blue-600 underline">
+            <Link href="/inscription" className="lien">
               formulaire d’inscription
             </Link>
             .
@@ -35,13 +33,13 @@ export default function ContactPage() {
             href={lienWhatsApp(messageParticulier)}
             target="_blank"
             rel="noopener noreferrer"
-            className="block sm:inline-block text-center mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="block sm:inline-block text-center mt-6 bouton-principal"
           >
             Écrire sur WhatsApp
           </a>
         </section>
 
-        <section className="bg-white border rounded-2xl p-6 md:p-8">
+        <section className="rounded-2xl bg-brume p-6 md:p-8">
           <h2 className="text-2xl font-semibold">
             Vous représentez une école
           </h2>
@@ -53,7 +51,7 @@ export default function ContactPage() {
             href={lienWhatsApp(messageEcole)}
             target="_blank"
             rel="noopener noreferrer"
-            className="block sm:inline-block text-center mt-6 bg-slate-900 text-white px-6 py-3 rounded-lg hover:bg-slate-700 transition-colors"
+            className="block sm:inline-block text-center mt-6 bouton-contour"
           >
             Parler de votre établissement
           </a>
@@ -64,7 +62,7 @@ export default function ContactPage() {
         <div>
           <dt className="font-semibold">Téléphone et WhatsApp</dt>
           <dd className="mt-1">
-            <a href={contact.telephoneLien} className="text-blue-600">
+            <a href={contact.telephoneLien} className="lien">
               {contact.telephone}
             </a>
           </dd>
@@ -72,7 +70,7 @@ export default function ContactPage() {
         <div>
           <dt className="font-semibold">Email</dt>
           <dd className="mt-1">
-            <a href={`mailto:${contact.email}`} className="text-blue-600">
+            <a href={`mailto:${contact.email}`} className="lien">
               {contact.email}
             </a>
           </dd>
@@ -85,5 +83,6 @@ export default function ContactPage() {
         </div>
       </dl>
     </div>
+    </>
   );
 }

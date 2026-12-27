@@ -4,8 +4,9 @@ import { supabase } from "@/lib/supabase";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import EnTetePage from "@/components/EnTetePage";
 import { lienWhatsApp, messageEcole, modules } from "@/lib/site";
 
 const inscriptionSchema = z.object({
@@ -85,10 +86,21 @@ export default function InscriptionPage() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<InscriptionData>({
     resolver: zodResolver(inscriptionSchema),
 });
+
+// Lien depuis un module ou depuis les questions d'orientation :
+// on présélectionne le module et on reprend le message.
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const choisi = modules.find((m) => m.slug === params.get("module"));
+  if (choisi) setValue("formation", choisi.nom);
+  const message = params.get("message");
+  if (message) setValue("message", message.slice(0, 300));
+}, [setValue]);
 
 const telephoneRegister = register("telephone");
 
@@ -121,7 +133,7 @@ const { error } = await supabase
 
   } catch (error) {
     console.error("Erreur inscription :", error);
-    toast.error("Impossible d'envoyer votre candidature.");
+    toast.error("L’inscription n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.");
 
   } finally {
     setIsLoading(false);
@@ -129,31 +141,26 @@ const { error } = await supabase
 };
 
   return (
+    <>
+    <EnTetePage titre="Inscription">
+      Choisissez votre module : nous vous recontactons pour préciser votre
+      besoin et vos disponibilités. Sans engagement.
+    </EnTetePage>
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white rounded-3xl shadow-lg border p-6 md:p-8 space-y-6"
+        className="bg-white rounded-2xl border border-slate-300 p-6 md:p-8 space-y-6"
       >
-      <div className="text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
-          Inscription
-        </h1>
-
-        <p className="mt-4 text-slate-600">
-          Choisissez votre module : nous vous recontactons pour préciser
-          votre besoin et vos disponibilités. Sans engagement.
-        </p>
-      </div>
-
         <div>
-          <label className="block font-medium mb-2">
+          <label htmlFor="nom" className="block font-medium mb-2">
             Nom complet
           </label>
 
           <input
+            id="nom"
             type="text"
             {...register("nom")}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-lg border border-slate-400 bg-white p-3"
             placeholder="Votre nom complet"
           />
 
@@ -165,14 +172,15 @@ const { error } = await supabase
         </div>
 
         <div>
-          <label className="block font-medium mb-2">
+          <label htmlFor="email" className="block font-medium mb-2">
             Email
           </label>
 
           <input
+            id="email"
             type="email"
             {...register("email")}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-lg border border-slate-400 bg-white p-3"
             placeholder="votre@email.com"
           />
 
@@ -184,10 +192,11 @@ const { error } = await supabase
         </div>
 
         <div>
-          <label className="block font-medium mb-2">
+          <label htmlFor="telephone" className="block font-medium mb-2">
             Téléphone
           </label>
           <input
+            id="telephone"
             type="tel"
             {...telephoneRegister}
             onChange={(e) => {
@@ -196,7 +205,7 @@ const { error } = await supabase
               e.target.value = formattedValue;
               telephoneRegister.onChange(e);
             }}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-lg border border-slate-400 bg-white p-3"
             placeholder="+221 XX XXX XX XX"
           />
           {errors.telephone && (
@@ -207,13 +216,14 @@ const { error } = await supabase
         </div>
 
         <div>
-          <label className="block font-medium mb-2">
+          <label htmlFor="formation" className="block font-medium mb-2">
             Module choisi
           </label>
 
           <select
+            id="formation"
             {...register("formation")}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-lg border border-slate-400 bg-white p-3"
           >
             <option value="">-- Choisir un module --</option>
 
@@ -232,14 +242,15 @@ const { error } = await supabase
         </div>
 
         <div>
-          <label className="block font-medium mb-2">
+          <label htmlFor="message" className="block font-medium mb-2">
             Message (optionnel)
           </label>
 
           <textarea
+            id="message"
             {...register("message")}
             rows={5}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-lg border border-slate-400 bg-white p-3"
             placeholder="Parlez-nous de vos objectifs..."
           />
         </div>
@@ -247,11 +258,11 @@ const { error } = await supabase
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-blue-600 text-white py-4 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-soleil-500 font-semibold text-nuit-900 py-4 rounded-xl hover:bg-soleil-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isLoading
             ? "Envoi en cours..."
-            : "Envoyer ma candidature"}
+            : "Envoyer mon inscription"}
         </button>
 
       </form>
@@ -262,12 +273,13 @@ const { error } = await supabase
           href={lienWhatsApp(messageEcole)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 underline"
+          className="lien"
         >
           Écrivez-nous sur WhatsApp
         </a>
         .
       </p>
     </section>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import EnTetePage from "@/components/EnTetePage";
 import { lienWhatsApp, messageParticulier } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -44,19 +45,17 @@ const questions = [
 
 export default function FaqPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12 md:py-16">
-      <h1 className="text-4xl lg:text-5xl font-bold text-slate-900">
-        Questions fréquentes
-      </h1>
-
-      <div className="mt-10 border-t">
+    <>
+      <EnTetePage titre="Questions fréquentes" />
+    <div className="max-w-3xl mx-auto px-6 pb-16 pt-6 md:pb-24">
+      <div className="mt-4">
         {questions.map(({ q, r }) => (
           <details key={q} className="group border-b">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {q}
               <span
                 aria-hidden="true"
-                className="text-2xl text-blue-600 transition-transform group-open:rotate-45"
+                className="text-2xl text-soleil-600 transition-transform group-open:rotate-45"
               >
                 +
               </span>
@@ -72,12 +71,13 @@ export default function FaqPage() {
           href={lienWhatsApp(messageParticulier)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 underline"
+          className="lien"
         >
           Écrivez-nous sur WhatsApp
         </a>
         .
       </p>
     </div>
+    </>
   );
 }

@@ -8,8 +8,16 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-titres);
+  --color-nuit-900: #0b1b33;
+  --color-nuit-800: #112b4d;
+  --color-nuit-700: #1c3e68;
+  --color-soleil-600: #b85f12;
+  --color-soleil-500: #e8903f;
+  --color-soleil-400: #f0a45c;
+  --color-soleil-200: #f8d3ae;
+  --color-soleil-50: #fdf1e4;
+  --color-brume: #f0f3f8;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -127,12 +135,92 @@
 }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-soleil-600);
+    outline-offset: 2px;
   }
 }
+
 :root {
-  --primary: #2563EB;
-  --secondary: #0F172A;
-  --accent: #F59E0B;
-  --background: #F8FAFC;
-  --text-secondary: #64748B;
+  --primary: #0b1b33;
+  --secondary: #0b1b33;
+  --accent: #e8903f;
+  --background: #ffffff;
+}
+
+@layer components {
+  .bouton-principal {
+    @apply rounded-lg bg-soleil-500 px-6 py-3.5 font-semibold text-nuit-900 transition-colors hover:bg-soleil-400;
+  }
+  .bouton-contour {
+    @apply rounded-lg border border-slate-400 px-6 py-3.5 font-semibold text-nuit-900 transition-colors hover:border-nuit-900 hover:bg-brume;
+  }
+  .lien {
+    @apply font-semibold text-nuit-700 underline decoration-soleil-500 decoration-2 underline-offset-4 hover:text-soleil-600;
+  }
+  .ligne-etapes::before,
+  .ligne-etapes::after {
+    content: "";
+    position: absolute;
+    left: 1.3rem;
+    top: 0.5rem;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-slate-200);
+  }
+  .ligne-etapes::after {
+    background: var(--color-soleil-500);
+    transform: scaleY(var(--avance, 1));
+    transform-origin: top;
+  }
+}
+
+/* Animations : uniquement si le visiteur les accepte. */
+@media (prefers-reduced-motion: no-preference) {
+  .etape {
+    animation: apparition 0.45s ease-out both;
+  }
+  .apparait {
+    animation: apparition 0.25s ease-out;
+  }
+  .saisie {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    animation: saisie 0.9s steps(16) 1s both;
+  }
+  .signal {
+    stroke-dasharray: 7 9;
+    animation: signal 0.9s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes saisie {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 12rem;
+  }
+}
+@keyframes signal {
+  to {
+    stroke-dashoffset: -16;
+  }
 }

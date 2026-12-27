@@ -104,7 +104,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-blue-600 text-white py-4 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-soleil-500 font-semibold text-nuit-900 py-4 rounded-xl hover:bg-soleil-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? "Connexion en cours..." : "Se connecter"}
           </button>

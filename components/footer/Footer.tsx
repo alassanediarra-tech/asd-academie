@@ -1,21 +1,22 @@
 import Link from "next/link";
+import Logo from "@/components/logo/Logo";
 import { contact, liensMenu, lienWhatsApp, messageParticulier } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t mt-16">
-      <div className="max-w-7xl mx-auto p-8 grid md:grid-cols-3 gap-8">
+    <footer className="bg-nuit-900 text-slate-300">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
         <div>
-          <h2 className="font-bold text-xl">ASD Académie</h2>
+          <Logo />
           <p className="mt-3">Savoir pratiquer, innover et réussir.</p>
         </div>
 
         <div>
-          <h3 className="font-semibold mb-3">Liens rapides</h3>
+          <h3 className="font-semibold mb-3 text-white">Liens rapides</h3>
           <ul className="space-y-2">
             {liensMenu.map((lien) => (
               <li key={lien.href}>
-                <Link href={lien.href} className="hover:text-blue-600">
+                <Link href={lien.href} className="hover:text-soleil-400">
                   {lien.label}
                 </Link>
               </li>
@@ -24,20 +25,20 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-semibold mb-3">Contact</h3>
+          <h3 className="font-semibold mb-3 text-white">Contact</h3>
           <ul className="space-y-2">
             <li>
               <a
                 href={lienWhatsApp(messageParticulier)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-blue-600"
+                className="hover:text-soleil-400"
               >
                 WhatsApp : {contact.telephone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${contact.email}`} className="hover:text-blue-600">
+              <a href={`mailto:${contact.email}`} className="hover:text-soleil-400">
                 {contact.email}
               </a>
             </li>
@@ -46,7 +47,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t px-6 py-4 text-center text-sm text-slate-600">
+      <div className="border-t border-white/10 px-6 pt-5 pb-24 text-center text-sm md:pb-5">
         <p>
           © 2026 ASD Académie, enseigne formation d’
           <a href={contact.siteAgence} className="underline">

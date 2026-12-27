@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import Logo from "@/components/logo/Logo";
 import { liensMenu } from "@/lib/site";
 
 export default function Navbar() {
@@ -12,24 +13,24 @@ export default function Navbar() {
   const fermer = () => setOuvert(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-white">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-nuit-900 text-white">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         <Link
           href="/"
           onClick={fermer}
-          className="text-2xl font-bold text-slate-900"
+          aria-label="ASD Académie, accueil"
         >
-          ASD <span className="text-blue-600">Académie</span>
+          <Logo />
         </Link>
 
         {/* Menu ordinateur */}
-        <ul className="hidden md:flex items-center gap-6 lg:gap-8 text-slate-700">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-8">
           {liensMenu.map((lien) => (
             <li key={lien.href}>
               <Link
                 href={lien.href}
                 aria-current={pathname === lien.href ? "page" : undefined}
-                className="hover:text-blue-600 transition-colors aria-[current=page]:text-blue-600"
+                className="hover:text-soleil-400 transition-colors aria-[current=page]:text-soleil-400"
               >
                 {lien.label}
               </Link>
@@ -38,7 +39,7 @@ export default function Navbar() {
           <li>
             <Link
               href="/inscription"
-              className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+              className="bg-soleil-500 font-semibold text-nuit-900 px-5 py-2.5 rounded-lg hover:bg-soleil-400 transition-colors"
             >
               Inscription
             </Link>
@@ -52,7 +53,7 @@ export default function Navbar() {
           aria-expanded={ouvert}
           aria-controls="menu-mobile"
           aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-          className="md:hidden -mr-2 p-2 text-slate-900"
+          className="md:hidden -mr-2 p-2"
         >
           {ouvert ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -62,7 +63,7 @@ export default function Navbar() {
       {ouvert && (
         <ul
           id="menu-mobile"
-          className="md:hidden border-t px-6 py-4 space-y-1 text-lg text-slate-700"
+          className="md:hidden border-t border-white/10 px-6 py-4 space-y-1 text-lg"
         >
           {liensMenu.map((lien) => (
             <li key={lien.href}>
@@ -70,7 +71,7 @@ export default function Navbar() {
                 href={lien.href}
                 onClick={fermer}
                 aria-current={pathname === lien.href ? "page" : undefined}
-                className="block py-3 aria-[current=page]:text-blue-600 aria-[current=page]:font-semibold"
+                className="block py-3 aria-[current=page]:text-soleil-400 aria-[current=page]:font-semibold"
               >
                 {lien.label}
               </Link>
@@ -80,7 +81,7 @@ export default function Navbar() {
             <Link
               href="/inscription"
               onClick={fermer}
-              className="block bg-blue-600 text-white text-center px-5 py-3 rounded-lg"
+              className="block bg-soleil-500 font-semibold text-nuit-900 text-center px-5 py-3 rounded-lg"
             >
               Inscription
             </Link>
