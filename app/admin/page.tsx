@@ -10,6 +10,7 @@ type Inscription = {
   statut: string;
   created_at: string;
 };
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -21,6 +22,9 @@ export default function AdminPage() {
     const [search, setSearch] = useState("");
       const [selectedInscription, setSelectedInscription] =
         useState<Inscription | null>(null);
+
+  // Rôle « suivi » : consultation et statut seulement (migration 011).
+  const [estAdmin, setEstAdmin] = useState(false);
 
   useEffect(() => {
     async function checkUser() {
@@ -42,7 +46,7 @@ export default function AdminPage() {
       if (
         error ||
         !profile ||
-        profile.role !== "admin" ||
+        !["admin", "suivi"].includes(profile.role) ||
         !profile.is_active
       ) {
         await supabase.auth.signOut();
@@ -50,6 +54,7 @@ export default function AdminPage() {
         return;
       }
 
+      setEstAdmin(profile.role === "admin");
       getInscriptions();
     }
 
@@ -170,13 +175,16 @@ function handleView(inscription: Inscription) {
         Tableau de bord ASD
       </h1>
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap items-center gap-6">
         <button
           onClick={handleLogout}
           className="bg-red-600 text-white px-5 py-3 rounded-xl hover:bg-red-700 transition-colors"
         >
           Déconnexion
         </button>
+        <Link href="/admin/mot-de-passe" className="lien">
+          Changer mon mot de passe
+        </Link>
       </div>
 
       <p className="mt-4 text-slate-600">
@@ -316,12 +324,14 @@ function handleView(inscription: Inscription) {
                         Voir
                       </button>
 
-                      <button
-                        onClick={() => deleteInscription(inscription.id)}
-                        className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
-                      >
-                        Supprimer
-                      </button>
+                      {estAdmin && (
+                        <button
+                          onClick={() => deleteInscription(inscription.id)}
+                          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+                        >
+                          Supprimer
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -332,11 +342,11 @@ function handleView(inscription: Inscription) {
       </div>
       {selectedInscription && (
         <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4 pt-4 pb-20"
           onClick={() => setSelectedInscription(null)}
         >
           <div 
-            className="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-8"
+            className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-full overflow-y-auto p-6 md:p-8"
             onClick={(e) => e.stopPropagation()}
           >
 
@@ -383,4 +393,4 @@ function handleView(inscription: Inscription) {
       )}
     </section>
   );
-}
+}
